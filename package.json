@@ -1,0 +1,13 @@
+{
+    "name": "aoc2025",
+    "version": "1.0.0",
+    "description": "",
+    "author": "",
+    "license": "UNLICENSED",
+    "type": "module",
+    "dependencies": {
+    },
+    "devDependencies": {
+        "@types/node": "^20.12.7"
+    }
+}
