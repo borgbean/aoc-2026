@@ -15,8 +15,9 @@ function day11(input) {
         let instruction = instructions[instructionIdx];
         let [a, operator, b, sign, c] = instruction;
         
-        
-        for(let [l, r] of prevRanges) {
+        for(let range of prevRanges) {
+            let l = range[0], r = range[1];
+            
             let nextL, nextR;
             if(b === 'acc') {
                 if(operator === '-') {
@@ -34,7 +35,9 @@ function day11(input) {
                 }
             }
             
-            [nextL, nextR] = [Math.min(nextL, nextR), Math.max(nextL, nextR)];
+            let tmp = Math.min(nextL, nextR);
+            nextR = Math.max(nextL, nextR);
+            nextL = tmp;
             
             if(sign) {
                 //conditional
@@ -45,7 +48,9 @@ function day11(input) {
                         possibly added back below*/
                         nextRanges.push(...subtract(nextL, nextR, c, Infinity));
                     } else {
-                        nextRanges.push([nextL, nextR]);
+                        //recycle object lul
+                        range[0] = nextL, range[1] = nextR;
+                        nextRanges.push(range);
                     }
                     
                     if(r >= c) {
@@ -56,7 +61,9 @@ function day11(input) {
                     if(nextL <= c) {
                         nextRanges.push(...subtract(nextL, nextR, -Infinity, c))
                     } else {
-                        nextRanges.push([nextL, nextR]);
+                        //recycle object lul
+                        range[0] = nextL, range[1] = nextR;
+                        nextRanges.push(range);
                     }
                     if(l <= c) {
                         //also possible to just not do it
@@ -64,13 +71,14 @@ function day11(input) {
                     }
                 }
             } else {
-                nextRanges.push([nextL, nextR])
+                //recycle object lul
+                range[0] = nextL, range[1] = nextR;
+                nextRanges.push(range);
             }
         }
         prevRanges = collapseRanges(nextRanges);
     }
     
-    collapseRanges(prevRanges)
     return sumRanges(prevRanges)
     
     function sumRanges(ranges) {
@@ -118,8 +126,6 @@ function day11(input) {
     }
 }
 
-// console.profile()
 console.time()
 console.log(day11(await getAndSaveInput('11')));
 console.timeEnd()
-// console.profileEnd()
